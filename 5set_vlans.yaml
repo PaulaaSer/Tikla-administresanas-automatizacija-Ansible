@@ -46,7 +46,6 @@
           - spanning-tree portfast
           - no shutdown
 
-#trunk un mngmt
     - name: Konfigurēt GigabitEthernet1/0/48 kā maģistrāles portu ar noklusējuma VLAN 999 un atļautajiem VLAN 10, 20, 30, 99
       cisco.ios.ios_config:
         parents: interface GigabitEthernet1/0/48

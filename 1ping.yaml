@@ -4,7 +4,6 @@
   gather_facts: false
 
   tasks:
-    
     - name: Pārbaudīt savienojumu (ping) ar komutatoriem
       cisco.ios.ios_ping:
         dest: "{{ ansible_host }}"
