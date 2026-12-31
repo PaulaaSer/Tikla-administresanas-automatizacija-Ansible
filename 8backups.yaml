@@ -1,0 +1,25 @@
+- name: Aktīvās konfigurācijas rezerves kopijas saglabāšanadatorā teksta failā
+  hosts: CiscoCatalyst2960
+  gather_facts: false
+
+  tasks:
+    - name: Izveidot direktoriju rezerves kopijām
+      delegate_to: localhost
+      run_once: true
+      ansible.builtin.file:
+        path: ./rezerves_kopijas
+        state: directory
+        mode: "0755"
+
+    - name: Iegut aktīvās konfigurācijas datus
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: running_cfg
+
+    - name: Saglabāt aktīvās konfigurācijas datus teksta failā
+      delegate_to: localhost
+      ansible.builtin.copy:
+        content: "{{ running_cfg.stdout[0] }}\n"
+        dest: "./rezerves_kopijas/{{ inventory_hostname }}_running_config.txt"
+        mode: "0644"

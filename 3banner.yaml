@@ -1,0 +1,29 @@
+---
+- name: Brīdinājuma paziņojumu uzstādišana Cisco komutatoros
+  hosts: CiscoCatalyst2960
+  gather_facts: false
+
+  tasks:
+    - name: Uzstādīt dienas ziņojumu
+      cisco.ios.ios_banner:
+        banner: motd
+        text: |
+          Tikai autorizetiem lietotajiem!
+        state: present
+
+    - name: Uzstādīt pieslēgšanās ziņojumu
+      cisco.ios.ios_banner:
+        banner: login
+        text: |
+          Darbibas lauts veikt tikai autorizetiem lietotajiem!
+        state: present
+
+    - name: Pārbaudīt brīdinājuma paziņojumu statusu
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | section banner
+      register: pazinojuma_status
+
+    - name: Izdrukā brīdinājuma paziņojumu statusu
+      ansible.builtin.debug:
+        var: pazinojuma_status.stdout_lines

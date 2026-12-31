@@ -1,0 +1,21 @@
+---
+- name: CDP noņemšana no Cisco komutatoriem
+  hosts: CiscoCatalyst2960
+  gather_facts: false
+
+  tasks:
+    - name: Noņemt CDP
+      cisco.ios.ios_config:
+        lines:
+          - no cdp run
+
+    - name: Pārbaudīt CDP statusu
+      cisco.ios.ios_command:
+        commands:
+          - show cdp
+      register: cdp_status
+      failed_when: false
+
+    - name: Izdrukā CDP statusu
+      ansible.builtin.debug:
+        var: cdp_status.stdout_lines

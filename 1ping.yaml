@@ -1,0 +1,27 @@
+---
+- name: Savienojumu pārbaude ar Cisco komutatoriem (ping)
+  hosts: CiscoCatalyst2960
+  gather_facts: false
+
+  tasks:
+    # - name: Ping switches
+    #   cisco.ios.ios_ping:
+    #     dest: "{{ ansible_host }}"
+    #     #count: 3
+    #   register: ping_result
+    - name: Pārbaudīt savienojumu (ping) ar komutatoriem
+      cisco.ios.ios_ping:
+        dest: "{{ ansible_host }}" #galamerkis host adrese
+        #count: 3 #default ir 5?
+      register: ping_result
+      ignore_errors: true
+
+    - name: Izdrukāt sasniedzamos komutatorus
+      ansible.builtin.debug:
+        msg: "Tika sasniegts {{ inventory_hostname }} ({{ ansible_host }}). Pakešu zuduma procents ir {{ ping_result.packet_loss }}"
+      when: ping_result is succeeded
+
+    - name: Izdrukāt nesasniedzamos komutatorus
+      ansible.builtin.debug:
+        msg: "Netika izveidots savienojums ar {{ inventory_hostname }} ({{ ansible_host }})."
+      when: ping_result is failed

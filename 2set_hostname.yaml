@@ -1,0 +1,26 @@
+---
+- name: Cisco komutatora nosaukuma (hostname) nomainīšana
+  hosts: CiscoCatalyst2960
+  gather_facts: false
+
+  tasks:
+    - name: Nomainīt komutatora nosaukumu kura atrašanās vieta ir RB19 ēkā
+      cisco.ios.ios_hostname:
+        config:
+          hostname: "RB19-{{ '%03d' | format(groups['CiscoCatalyst2960'].index(inventory_hostname) + 1 ) }}"
+        state: merged
+
+    - name: Pārbaudīt komutatora nosaukumu
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | include hostname
+      register: nosaukuma_status
+
+    - name: Izdrukāt komutatora nosaukumu
+      ansible.builtin.debug:
+        var: nosaukuma_status.stdout_lines
+
+    # - name: Save running config to startup config
+    #   cisco.ios.ios_config:
+    #     save_when: always
+

@@ -1,0 +1,15 @@
+---
+- name: Aktīvās konfigurācijas parādīšana Cisco komutatoros (show runnging-config)
+  hosts: CiscoCatalyst2960
+  gather_facts: false
+
+  tasks:
+    - name: Show running-config komandas izpilde
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: running_config
+
+    - name: Izdrukā rezultātu
+      ansible.builtin.debug:
+        var: running_config.stdout_lines
