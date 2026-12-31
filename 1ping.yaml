@@ -4,15 +4,10 @@
   gather_facts: false
 
   tasks:
-    # - name: Ping switches
-    #   cisco.ios.ios_ping:
-    #     dest: "{{ ansible_host }}"
-    #     #count: 3
-    #   register: ping_result
+    
     - name: Pārbaudīt savienojumu (ping) ar komutatoriem
       cisco.ios.ios_ping:
-        dest: "{{ ansible_host }}" #galamerkis host adrese
-        #count: 3 #default ir 5?
+        dest: "{{ ansible_host }}"
       register: ping_result
       ignore_errors: true
 
